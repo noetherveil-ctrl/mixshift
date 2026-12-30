@@ -1,0 +1,16 @@
+{
+  "name": "mixshift",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "snapshot": "node build.mjs --snapshot",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "@fontsource-variable/space-grotesk": "6.0.1",
+    "@fontsource-variable/jetbrains-mono": "6.0.1"
+  }
+}

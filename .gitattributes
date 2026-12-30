@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.jpg binary
+docs/index.html linguist-generated=true -diff
+examples/lengths.csv linguist-generated=true
