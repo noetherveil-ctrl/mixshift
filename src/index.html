@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10131d">
+<title>Mixshift · Compare like with like</title>
+<meta name="description" content="Separate changes in benchmark time from changes in workload. An offline CSV tool with reweighting and stratified bootstrap intervals.">
+<style>/* STYLE */</style>
+<!-- LICENSES -->
+</head>
+<body>
+<header>
+ <nav>
+   <h1><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#b3a0ff" d="M1 4h9v32H1zm14 9h9v23h-9zM29 22h9v14h-9z"/><path fill="#7edebd" d="M15 4h9v5h-9zm14 0h9v14h-9z"/></svg>Mixshift</h1>
+   <div class="tools"><button id="help">Method</button><button id="load">Import CSV</button>
+   <button id="export">Export JSON <span aria-hidden="true">↓</span></button></div>
+ </nav>
+</header>
+<main>
+ <section class="intro">
+   <div>
+     <p class="mono dim" id="summary"></p>
+     <h2 id="verdict" aria-live="polite"></h2>
+   </div>
+   <label class="dataset">Dataset<select id="dataset"><option value="words">Python batch sizes</option><option value="cache">Cache trade-off</option></select></label>
+ </section>
+ <div class="cards"><section id="original" aria-label="Recorded sample mix"></section><section id="adjusted" aria-label="Matched sample mix"></section></div>
+ <section class="panel">
+   <div class="row">
+     <h3>Set a common workload mix</h3>
+     <div id="presets" role="group" aria-label="Common weights">
+       <button id="midpoint">Midpoint</button><button id="before">Before</button><button id="after">After</button><button id="even">Equal</button>
+     </div>
+   </div>
+   <p class="dim hints">Drag a slider to give both versions the same share of that workload. Other shares rescale automatically.</p>
+   <div id="table"></div>
+   <div class="bottom"><span id="explanation"></span><button id="sample">Download CSV ↓</button></div>
+ </section>
+ <section class="panel" id="breakdown"></section>
+ <footer><span>Calculated in your browser. Files stay on this device.</span><a href="https://github.com/noetherveil-ctrl/mixshift">Code and tests ↗</a></footer>
+</main>
+<dialog id="method">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h2>Which question are you asking?</h2>
+  <h3>Did the whole sample get slower?</h3>
+  <p>Observed runtime averages every row. The result includes changes in the proportion of small and large tasks.</p>
+  <h3>Would it be faster on the same work?</h3>
+  <p>Matched runtime averages each workload first. Both versions then get the same set of weights. Midpoint uses the average of their two shares. Before and After use one sample's shares. Equal gives the same weight to each workload.</p>
+  <h3>How certain is the difference?</h3>
+  <p>The 95% interval resamples timings within each workload and version 1,200 times, holding the chosen mix fixed. It assumes independent observations. It doesn't cover bad measurements, missing workloads or a change in machine conditions.</p>
+  <h3>Why does the breakdown stay fixed?</h3>
+  <p>It explains the original gap. The time effect uses midpoint shares and the mix effect uses midpoint times. They sum to the observed change before rounding. Moving the sliders explores a separate, hypothetical workload.</p>
+  <a href="https://github.com/noetherveil-ctrl/mixshift#the-arithmetic">See the arithmetic ↗</a>
+</dialog>
+<dialog id="import">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h2>Import timings</h2>
+  <p>Use one row per observation, with time in nanoseconds. Each workload needs at least two samples of each version.</p>
+  <pre>workload,version,ns
+small,before,728
+small,after,490
+…</pre>
+  <p>2–20 workloads · up to 10,000 rows · UTF-8 · 2 MB maximum</p>
+  <input id="file" type="file" accept=".csv,text/csv" aria-label="Benchmark CSV">
+  <p id="error" role="alert"></p>
+  <button id="use">Compare timings</button>
+</dialog>
+<noscript>JavaScript is needed to compare samples. The calculations run locally.</noscript>
+<script>/* SCRIPT */</script>
+</body>
+</html>
