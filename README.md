@@ -11,7 +11,7 @@ The second version took less time at every batch size I tried. Then I averaged a
 
 I set this up on purpose. Of the 222 measurements for the first version, only 12 used the biggest batch. For the second version, 120 did. I wanted to see how much of the difference I could explain just by counting which batches got timed.
 
-**[Download Mixshift](https://github.com/noetherveil-ctrl/mixshift/raw/refs/heads/main/docs/index.html)** and open the HTML file in a browser. Everything runs locally, including CSV imports. Try the *Cache trade-off* example and drag the hit rate past two thirds.
+**[Download Mixshift](https://github.com/noetherveil-ctrl/mixshift/releases/download/v1.0.0/mixshift.html)** and open the HTML file in a browser. Everything runs locally, including CSV imports. Try the *Cache trade-off* example and drag the hit rate past two thirds.
 
 ![A Python benchmark where every row gets faster but the overall time goes up](docs/preview.jpg)
 
